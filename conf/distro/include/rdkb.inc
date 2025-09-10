@@ -66,9 +66,6 @@ DISTRO_FEATURES:append = " tigress"
 include conf/distro/include/rdkb-cpc.inc
 
 PREFERRED_VERSION_cjson:kirkstone = "1.7.15"
-PREFERRED_PROVIDER_xfhome ?= "zilker"
-
-PREFERRED_VERSION_iksemel ?= '${@oe.utils.conditional("PREFERRED_PROVIDER_xfhome", "touchstone", "1.4%", "", d)}'
 
 VOLATILE_BINDS:append = "/usr/ccsp/ccsp_msg.cfg /ccsp_msg.cfg\n"
 
