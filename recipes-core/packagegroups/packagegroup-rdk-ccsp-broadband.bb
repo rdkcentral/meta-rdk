@@ -30,8 +30,8 @@ RDEPENDS:packagegroup-rdk-ccsp-broadband = "\
     ccsp-misc \
     ccsp-misc-ccsp \
     ccsp-eth-agent \
-    ccsp-mta-agent \
-    ccsp-mta-agent-ccsp \
+    ${@bb.utils.contains("DISTRO_FEATURES", "no_mta_support", "", "ccsp-mta-agent", d)} \
+    ${@bb.utils.contains("DISTRO_FEATURES", "no_mta_support", "", "ccsp-mta-agent-ccsp", d)} \
     ccsp-p-and-m \
     ccsp-moca \
     ccsp-moca-ccsp \
@@ -57,7 +57,7 @@ RDEPENDS:packagegroup-rdk-ccsp-broadband = "\
     hal-ethsw \
     hal-moca \
     hal-mso_mgmt \
-    hal-mta \
+    ${@bb.utils.contains("DISTRO_FEATURES", "no_mta_support", "", "hal-mta", d)} \
     hal-platform \
     hal-vlan \
     hal-wifi \
