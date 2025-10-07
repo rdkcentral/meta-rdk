@@ -148,6 +148,7 @@ DISTRO_FEATURES:append = " safec"
 DISTRO_FEATURES:append = " webui_jst"
 #DISTRO_FEATURES:append = " gtestapp"
 DISTRO_FEATURES:append = " redrecovery"
+DISTRO_FEATURES:append = " dynamic_keying"
 OPTIMIZE_DEFAULT = "-Os"
 
 
