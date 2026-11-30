@@ -4,12 +4,12 @@ SECTION = "console/utils"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://../LICENSE;md5=377ffe30094aa2a7a3e56ea7aa355abd"
 
-PV = "2.1.2v1"
+PV = "2.3.1"
 PR = "r0"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
 SRC_URI = "${CMF_GITHUB_ROOT}/${BPN}.git;nobranch=1;protocol=${CMF_GIT_PROTOCOL}"
-SRCREV = "64b820a4758397d32ee908d25073de2c96a4db57"
+SRCREV = "026e3e5ccb579ff5951bcb25e7d8905e2031504b"
 
 S = "${WORKDIR}/git/c_sourcecode"
 
