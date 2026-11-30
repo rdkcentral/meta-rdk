@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
 DEPENDS = "systimemgrinetrface systimemgrfactory rdk-logger libsyswrapper wpeframework-clientlibraries entservices-powercontroller telemetry libchronyctl"
 
-SRCREV_systemtimemgr = "e71cc3f923829d262ef79b28652360466315270c"
+SRCREV_systemtimemgr = "a310b7fc529ccafb8e74a87d0c27d4f68e359df1"
 SRC_URI = "${CMF_GITHUB_ROOT}/systemtimemgr;${CMF_GITHUB_SRC_URI_SUFFIX};name=systemtimemgr"
 
 SRC_URI:append = " file://systimemgr.conf "
