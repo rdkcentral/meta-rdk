@@ -3,9 +3,9 @@ SUMMARY = "rbus library component"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=ed63516ecab9f06e324238dd2b259549"
 
-SRC_URI = "git://github.com/rdkcentral/rbus.git;branch=develop"
+SRC_URI = "git://github.com/rdkcentral/rbus.git;branch=topic/rtconnect_test"
 
-SRCREV = "895400dfb9eb73bb270d972e1c7f7d64c896799a"
+SRCREV = "014d906b43b9b3561dffbedb8921b34fc43bff65"
 SRCREV_FORMAT = "base"
 
 #PV = "2.14.0"
