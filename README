@@ -44,6 +44,7 @@ Layer maintainers:
   Nicolas Dechesne <nicolas.dechesne@linaro.org>
   Trevor Woerner <trevor.woerner@linaro.org>
   Ridish Rema Aravindan <ridish.ra@lnttechservices.com>
+  Checking the patch set verification on rdkportal to cascade builds
 
 Setup
 ==========
