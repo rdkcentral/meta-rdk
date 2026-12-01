@@ -9,7 +9,7 @@ PV = "2.0.3"
 PR = "r0"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
-SRCREV = "09e6f86236c5902f2c44c3c59f032a5dd25f85ff"
+SRCREV = "6fc7eb1bf22c059aca791c44f8e9b44cc0fcaf1b"
 SRC_URI = "git://github.com/Saranya2421/MemCapture.git;branch=topic/RDKEMW-25821;name=src;destsuffix=git"
 
 S = "${WORKDIR}/git"
