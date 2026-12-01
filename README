@@ -50,7 +50,7 @@ Setup
 
 This layer includes configuration template files in meta-rdk/conf
 folder. The easiest way to work with this layer, is to use the
-associated repo manifest file, and the embedded setup script.
+associated repo manifest file, and the embedded setup script..
 
 $ repo init https://<url>/<repository>/rdkmanifest -b daisy -g rdk
 $ repo sync
