@@ -2,10 +2,10 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
-PV = "1.3.6"
+PV = "1.3.9"
 PR = "r0"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
-SRCREV = "6ff11e27284e51df2475cb3cbdcf38f1ad7d4252"
+SRCREV = "671823319b9b96f8ddcd85ba352c30331612390d"
 SRC_URI = "${CMF_GITHUB_ROOT}/remote_debugger;${CMF_GITHUB_SRC_URI_SUFFIX};name=generic"
 
 SRCREV_FORMAT = "generic"
@@ -22,8 +22,8 @@ RDEPENDS:${PN}:append = " bash"
 RDEPENDS:${PN}:remove_morty = "bash"
 
 # Add wpeframework-clientlibraries dependency for Ent-os powermanager
-DEPENDS +=  "${@bb.utils.contains('DISTRO_FEATURES', 'pwrmgr-plugin', 'wpeframework-clientlibraries', '', d)}"
-RDEPENDS:${PN}:append = "${@bb.utils.contains('DISTRO_FEATURES', 'pwrmgr-plugin', ' wpeframework-clientlibraries ', '', d)}"
+DEPENDS +=  "${@bb.utils.contains('DISTRO_FEATURES', 'pwrmgr-plugin', 'wpeframework-clientlibraries entservices-powercontroller', '', d)}"
+RDEPENDS:${PN}:append = "${@bb.utils.contains('DISTRO_FEATURES', 'pwrmgr-plugin', ' wpeframework-clientlibraries entservices-powercontroller ', '', d)}"
 CFLAGS += " ${@bb.utils.contains('DISTRO_FEATURES', 'pwrmgr-plugin', " -I${PKG_CONFIG_SYSROOT_DIR}${includedir}/WPEFramework/powercontroller ", "", d)} "
 CFLAGS += " ${@bb.utils.contains('DISTRO_FEATURES', 'pwrmgr-plugin', " -DPWRMGR_PLUGIN ", "", d)} "
 LDFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'pwrmgr-plugin', " -lWPEFrameworkPowerController", "", d)}"
