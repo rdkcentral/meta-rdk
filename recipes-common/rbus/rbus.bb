@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=ed63516ecab9f06e324238dd2b259549"
 
 SRC_URI = "git://github.com/rdkcentral/rbus.git;branch=feature/mythos_rbus_new"
 
-SRCREV = "d1b3b1334c12b97d4e056836c5a13c583a84a2ae"
+SRCREV = "bb15e7b8e4027e8224ac369a9e44fe39684709a8"
 SRCREV_FORMAT = "base"
 
 PV = "2.14.0"
