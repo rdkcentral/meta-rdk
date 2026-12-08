@@ -197,7 +197,7 @@ SRCREV:pn-telemetry = "0d73470cc038f1e47ffee483a7d05e51bf88751e"
 SRCREV:pn-crashupload = "8e7e22d2cb988ea58b9ba9d85b8b0812c6dc77d2"
 SRCREV:pn-commonutilities = "071361f284ba9049bf7d8cb9a75b583b9b1e353b"
 SRCREV:pn-rfc = "b6da366e704a006394b33759f144c0a4256fd335"
-SRCREV:pn-rdkcertconfig = "e0e35743f7e96ad0595ac25b11d829b766f7062b"
+SRCREV:pn-rdkcertconfig = "cd445dd473a9a82488d553faaf7e60e57a0e102b"
 SRCREV_caupdate = "9859720a8748331038e5476321cf039e7d17c5f1"
 #topic branch - rdk-ca-store
 SRCREV_rdk-ca-store = "378b7d149a0a0c71be7eb41c0ac0fc79a3ca1cf9"
