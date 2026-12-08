@@ -18,8 +18,11 @@ inherit autotools pkgconfig coverity systemd syslog-ng-config-gen breakpad-logma
 
 DEPENDS = "cjson rdk-logger trower-base64 msgpack-c webconfig-framework rbus libsyswrapper dcmd"
 DEPENDS:append:client = " iarmbus iarmmgrs"
+DEPENDS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'Disable_OTEL', '', 'opentelemetry-cpp', d)}"
 RDEPENDS:${PN}:append = " bash"
 RDEPENDS:${PN}:remove_morty = "bash"
+RDEPENDS:${PN}:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'Disable_OTEL', '', 'rdk-otel-collector', d)}"
+EXTRA_OECONF:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'Disable_OTEL', '', '--enable-rdk-otlp', d)}"
 
 # Add wpeframework-clientlibraries dependency for Ent-os powermanager
 DEPENDS +=  "${@bb.utils.contains('DISTRO_FEATURES', 'pwrmgr-plugin', 'wpeframework-clientlibraries entservices-powercontroller', '', d)}"
