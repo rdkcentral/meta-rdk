@@ -40,6 +40,7 @@ PARALLEL_MAKE = ""
 
 DEPENDS += "commonutilities telemetry"
 DEPENDS += "opkg"
+DEPENDS += "rdkcertconfig mountutils openssl"
 
 CFLAGS:append = " -std=c11 -fPIC -D_GNU_SOURCE -Wall -Werror "
 
@@ -48,6 +49,7 @@ LDFLAGS:append = " -lsecure_wrapper"
 DEPENDS += "libsyswrapper"
 
 EXTRA_OECONF:append = " --enable-iarmbusSupport=yes --enable-t2api=yes"
+EXTRA_OECONF:append = " --enable-mountutils=yes --enable-rdkcertselector=yes"
 
 EXTRA_OEMAKE += "LIBS='-lsafec'"
 

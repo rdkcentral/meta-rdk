@@ -10,6 +10,7 @@ IMAGE_INSTALL:append = " \
     packagegroup-rdk-oss-broadband \
     packagegroup-rdk-ccsp-broadband \
     rdk-logger \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'stage-tool', 'stage-agent', '', d)} \
     "
 
 IMAGE_INSTALL:append:fwupgrader = " rdkfwupgrader "

@@ -30,8 +30,8 @@ RDEPENDS:packagegroup-rdk-ccsp-broadband = "\
     ccsp-misc \
     ccsp-misc-ccsp \
     ccsp-eth-agent \
-    ccsp-mta-agent \
-    ccsp-mta-agent-ccsp \
+    ${@bb.utils.contains("DISTRO_FEATURES", "no_mta_support", "", "ccsp-mta-agent", d)} \
+    ${@bb.utils.contains("DISTRO_FEATURES", "no_mta_support", "", "ccsp-mta-agent-ccsp", d)} \
     ccsp-p-and-m \
     ccsp-moca \
     ccsp-moca-ccsp \
@@ -42,6 +42,7 @@ RDEPENDS:packagegroup-rdk-ccsp-broadband = "\
     ccsp-tr069-pa-ccsp \
     sysint-broadband \
     rfc \
+    rdmagent \
     test-and-diagnostic \
     test-and-diagnostic-ccsp \
     ${WIFI_AGENT} \
@@ -52,12 +53,13 @@ RDEPENDS:packagegroup-rdk-ccsp-broadband = "\
     ${@bb.utils.contains("DISTRO_FEATURES", "bci", "ccsp-webui-csrf", "", d)} \
     ${@bb.utils.contains("DISTRO_FEATURES", "bridgeUtilsBin", "hal-bridgeutil", "", d)} \
     ccsp-xconf \
+    ${@bb.utils.contains("DISTRO_FEATURES", "rdkb_extender", "", "wei", d)} \
     hal-cm \
     hal-dhcpv4c \
     hal-ethsw \
     hal-moca \
     hal-mso_mgmt \
-    hal-mta \
+    ${@bb.utils.contains("DISTRO_FEATURES", "no_mta_support", "", "hal-mta", d)} \
     hal-platform \
     hal-vlan \
     hal-wifi \
@@ -67,6 +69,8 @@ RDEPENDS:packagegroup-rdk-ccsp-broadband = "\
     parodus2ccsp \
     dca \
     telemetry \
+    cpuprocanalyzer \
+    chrony \
     ${@bb.utils.contains("DISTRO_FEATURES", "rfc-agent", "rfc-agent", "", d)} \
     webconfig-framework \
 	${@bb.utils.contains("DISTRO_FEATURES", "enable_rdkscheduler", "rdk-scheduler", "", d)} \

@@ -54,6 +54,7 @@ PREFERRED_PROVIDER_hal-vlan ?= "hal-vlan-generic"
 PREFERRED_PROVIDER_hal-wifi ?= "hal-wifi-generic"
 PREFERRED_PROVIDER_hal-epon ?= "hal-epon-generic"
 PREFERRED_PROVIDER_hal-firewall ?= "hal-firewall-generic"
+PREFERRED_VERSION_parodus = "1.0"
 
 PREFERRED_VERSION_libmtp = "1.1.5"
 PREFERRED_VERSION_mosquitto_dunfell = "1.6.%"
@@ -65,9 +66,6 @@ DISTRO_FEATURES:append = " tigress"
 include conf/distro/include/rdkb-cpc.inc
 
 PREFERRED_VERSION_cjson:kirkstone = "1.7.15"
-PREFERRED_PROVIDER_xfhome ?= "zilker"
-
-PREFERRED_VERSION_iksemel ?= '${@oe.utils.conditional("PREFERRED_PROVIDER_xfhome", "touchstone", "1.4%", "", d)}'
 
 VOLATILE_BINDS:append = "/usr/ccsp/ccsp_msg.cfg /ccsp_msg.cfg\n"
 
@@ -138,6 +136,7 @@ require conf/distro/include/rdkb_backtrace_log.inc
 DISTRO_FEATURES:append = " heaptrack"
 DISTRO_FEATURES:remove_morty = " heaptrack"
 PREFERRED_VERSION_heaptrack:kirkstone = "1.2.%"
+PREFERRED_VERSION_dnsmasq:kirkstone = "${@'2.83' if d.getVar('MACHINE') in ['dt-gemini7.2-ow', 'xe4-wnc'] else '2.93'}"
 
 DISTRO_FEATURES:remove = "alsa"
 DISTRO_FEATURES:remove = "ext2"
@@ -181,6 +180,7 @@ PREFERRED_VERSION_msgpack-c = "2.1.1"
 
 DISTRO_FEATURES:append = " rdkb_configurable_wan_interface "
 DISTRO_FEATURES:append = " unified_mapt "
+DISTRO_FEATURES:append = " dynamic_keying "
 
 BBMASK .= "|meta-rdk-oem-tch-brcm-xb6/meta-tchxb6/recipes-bsp/broadcom-thread/broadcom-thread.bb|.meta-rdk-oem-tch-brcm-xb6/meta-tchxb6/recipes-bsp/broadcom-thread/broadcom-thread_17.2.bb|.meta-rdk-oem-tch-brcm-xb6/meta-tchxb6/recipes-bsp/broadcom-thread/broadcom-thread_18.1.bb|.meta-rdk-oem-tch-brcm-xb6/meta-tchxb6/recipes-bsp/broadcom-thread/broadcom-thread_18.3.bb|.meta-rdk-oem-tch-brcm-xb6/meta-tchxb6/recipes-bsp/broadcom-thread/broadcom-thread_19.3.bb|.meta-rdk-oem-tch-brcm-xb6/meta-tchxb6/recipes-bsp/broadcom-thread/broadcom-thread-bin_17.2.bb|.meta-rdk-oem-tch-broadcom-wifi/meta-tchbcm/recipes-bsp/broadcom-wifi/broadcom-wifi_19.3.bb"
 MIDDLEWARE_ARCH = "cortexa15hf-neon"
@@ -198,7 +198,7 @@ SRCREV:pn-telemetry = "0d73470cc038f1e47ffee483a7d05e51bf88751e"
 SRCREV:pn-crashupload = "8e7e22d2cb988ea58b9ba9d85b8b0812c6dc77d2"
 SRCREV:pn-commonutilities = "071361f284ba9049bf7d8cb9a75b583b9b1e353b"
 SRCREV:pn-rfc = "b6da366e704a006394b33759f144c0a4256fd335"
-SRCREV:pn-rdkcertconfig = "e0e35743f7e96ad0595ac25b11d829b766f7062b"
+SRCREV:pn-rdkcertconfig = "cd445dd473a9a82488d553faaf7e60e57a0e102b"
 SRCREV_caupdate = "9859720a8748331038e5476321cf039e7d17c5f1"
 #topic branch - rdk-ca-store
 SRCREV_rdk-ca-store = "378b7d149a0a0c71be7eb41c0ac0fc79a3ca1cf9"

@@ -1,5 +1,5 @@
 SUMMARY = "cpeabs library"
-HOMEPAGE = "https://github.com/xmidt-org/cpeabs"
+HOMEPAGE = "https://github.com/rdkcentral/cpeabs"
 SECTION = "libs"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSES/Apache-2.0.txt;md5=c846ebb396f8b174b10ded4771514fcc"
@@ -10,9 +10,9 @@ PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
 DEPENDS = "cjson msgpack-c rbus wdmp-c cimplog"
 
-SRCREV = "c017d418919ac548e5c3f2d2e534261502210720"
+SRCREV = "089cf60a6d86874f38c095996d423fd325555448"
 
-SRC_URI = "git://github.com/xmidt-org/cpeabs.git;protocol=https;branch=master"
+SRC_URI = "${CMF_GITHUB_ROOT}/cpeabs.git;protocol=https;nobranch=1"
 
 S = "${WORKDIR}/git"
 
