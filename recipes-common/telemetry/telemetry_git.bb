@@ -4,7 +4,7 @@ SECTION = "console/utils"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
-SRCREV = "192532fc969e9781a8ab4a27b32bc5fb991ec907"
+SRCREV = "ccff4934f26d4330dd3f02fe819b72092765ad74"
 SRC_URI = "${CMF_GITHUB_ROOT}/telemetry;${CMF_GITHUB_SRC_URI_SUFFIX}"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
@@ -21,7 +21,8 @@ S = "${WORKDIR}/git"
 
 #compiler warnings were fixed as part of RDK-55297
 #CFLAGS += " -Wall -Werror -Wextra -Wno-unused-parameter -Wno-pointer-sign -Wno-sign-compare -Wno-enum-compare -Wno-type-limits -Wno-enum-conversion -Wno-format-truncation"
-CFLAGS += " -Wall -Werror -Wextra"
+CFLAGS += " -O3 -Wall -Werror -Wextra"
+CFLAGS:remove = "-Os"
 #FIXME, this is temporary workaround for broadband. It has to be verified and remove these suppression flags
 CFLAGS:append:broadband += " -DRDK_LOGGER -Wno-sign-compare -Wno-unused-parameter -Wno-pointer-sign"
 
