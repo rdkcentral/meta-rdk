@@ -3,9 +3,9 @@ SUMMARY = "rbus library component"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=ed63516ecab9f06e324238dd2b259549"
 
-SRC_URI = "git://github.com/rdkcentral/rbus.git;branch=topic/rbus-fix"
+SRC_URI = "git://github.com/rdkcentral/rbus.git;branch=develop"
 
-SRCREV = "ef7b5a2fa2f6383a185f08adf88de74e32ca4378"
+SRCREV = "4d7b2fd9e88ff175b9e4b82d004b824231b35cc6"
 SRCREV_FORMAT = "base"
 
 PV = "2.14.0"
