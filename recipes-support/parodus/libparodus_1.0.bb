@@ -1,5 +1,5 @@
 SUMMARY = "C implementation of the WebPA client coordinator"
-HOMEPAGE = "https://github.com/Comcast/parodus"
+HOMEPAGE = "https://github.com/rdkcentral/libparodus"
 SECTION = "libs"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e"
@@ -7,8 +7,8 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 DEPENDS = "cjson nopoll wrp-c wdmp-c trower-base64 nanomsg msgpack-c"
 
-SRCREV = "8263bb06c8c16dc114c800a3d29d0c8252f15619"
-SRC_URI = "git://github.com/Comcast/libparodus.git"
+SRCREV = "cbbc00f339aa6b7e3e1feaf4c2fc5597377239d3"
+SRC_URI = "${CMF_GITHUB_ROOT}/libparodus.git;protocol=https;nobranch=1"
 PV ?= "1.0.0"
 PR ?= "r0"
 

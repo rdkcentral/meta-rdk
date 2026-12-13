@@ -1,13 +1,13 @@
 SUMMARY = "C library for Web Routing Protocol (WRP)"
-HOMEPAGE = "https://github.com/Comcast/wrp-c"
+HOMEPAGE = "https://github.com/rdkcentral/wrp-c"
 SECTION = "libs"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e"
 
 DEPENDS = "trower-base64 msgpack-c cimplog"
 
-SRCREV = "9587e8db33dbbfcd9b78ef66cc2eaf16dfb9afcf"
-SRC_URI = "git://github.com/xmidt-org/wrp-c.git"
+SRCREV = "614fa66c3b2b7332bd27fc6df96aa7d2f63a9679"
+SRC_URI = "${CMF_GITHUB_ROOT}/wrp-c.git;protocol=https;nobranch=1;name=wrp-c"
 PV ?= "1.0.0"
 PR ?= "r0"
 

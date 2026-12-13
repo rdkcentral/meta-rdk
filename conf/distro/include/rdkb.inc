@@ -56,6 +56,7 @@ PREFERRED_PROVIDER_hal-epon ?= "hal-epon-generic"
 PREFERRED_PROVIDER_hal-firewall ?= "hal-firewall-generic"
 
 PREFERRED_VERSION_libmtp = "1.1.5"
+PREFERRED_VERSION_parodus = "1.0"
 PREFERRED_VERSION_mosquitto_dunfell = "1.6.%"
 PREFERRED_VERSION_mosquitto:kirkstone = "2.0.14"
 PREFERRED_VERSION_gnupg_dunfell = "1.4.7"
@@ -65,9 +66,6 @@ DISTRO_FEATURES:append = " tigress"
 include conf/distro/include/rdkb-cpc.inc
 
 PREFERRED_VERSION_cjson:kirkstone = "1.7.15"
-PREFERRED_PROVIDER_xfhome ?= "zilker"
-
-PREFERRED_VERSION_iksemel ?= '${@oe.utils.conditional("PREFERRED_PROVIDER_xfhome", "touchstone", "1.4%", "", d)}'
 
 VOLATILE_BINDS:append = "/usr/ccsp/ccsp_msg.cfg /ccsp_msg.cfg\n"
 
@@ -148,6 +146,7 @@ DISTRO_FEATURES:append = " safec"
 DISTRO_FEATURES:append = " webui_jst"
 #DISTRO_FEATURES:append = " gtestapp"
 DISTRO_FEATURES:append = " redrecovery"
+DISTRO_FEATURES:append = " dynamic_keying"
 OPTIMIZE_DEFAULT = "-Os"
 
 
@@ -177,6 +176,7 @@ BBMASK .= "|meta-rdk-comcast-broadband/recipes-common/rfc/rfc_git.bbappend"
 
 PREFERRED_VERSION_jsoncpp = "1:1.9.5"
 PREFERRED_VERSION_dnsmasq = "2.83"
+PREFERRED_VERSION:dnsmasq:kirkstone = "${@'2.83' if d.getVar('MACHINE') in ['dt-gemini7.2-ow', 'xe4-wnc'] else '2.93'}"
 PREFERRED_VERSION_msgpack-c = "2.1.1"
 
 DISTRO_FEATURES:append = " rdkb_configurable_wan_interface "
