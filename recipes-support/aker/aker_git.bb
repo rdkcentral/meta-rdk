@@ -1,13 +1,13 @@
 SUMMARY = "This receipe compiles and builds aker."
 SECTION = "libs"
 DESCRIPTION = "Module for selectively blocking MAC addresses based on a succinct schedule in MsgPack"
-HOMEPAGE = "https://github.com/Comcast/aker"
+HOMEPAGE = "https://github.com/rdkcentral/aker"
 
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e"
 
-SRCREV = "ebbf31be22b1cc7928bed070fe84ecdc7191c4c2"
-SRC_URI = "git://github.com/xmidt-org/aker.git;branch=main"
+SRCREV = "75b069095588f4c6d44762290a74742a60f0cbe2"
+SRC_URI = "${CMF_GITHUB_ROOT}/aker.git;nobranch=1;protocol=https"
 SRC_URI += "file://aker-01.patch"
 SRC_URI += "file://drop_root_aker.patch"
 
