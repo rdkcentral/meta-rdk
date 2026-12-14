@@ -9,7 +9,7 @@ PR = "r0"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
 SRC_URI = "${CMF_GITHUB_ROOT}/${BPN}.git;nobranch=1;protocol=${CMF_GIT_PROTOCOL}"
-SRCREV = "026e3e5ccb579ff5951bcb25e7d8905e2031504b"
+SRCREV = "5a59e6813ba8a7e47a329c57a338e3593e35aa6b"
 
 S = "${WORKDIR}/git/c_sourcecode"
 
