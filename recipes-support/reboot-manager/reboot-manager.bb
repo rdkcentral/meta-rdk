@@ -16,7 +16,7 @@ PR = "r0"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
 SRC_URI = "${CMF_GITHUB_ROOT}/reboot-manager;${CMF_GITHUB_SRC_URI_SUFFIX};name=reboot-manager"
-SRCREV_reboot-manager = "86efe53b4599d017258452e9efbdcef1cce33eba"
+SRCREV_reboot-manager = "7a85cea784d71f8a19e3795c59bc2406af16d556"
 
 S = "${WORKDIR}/git"
 
