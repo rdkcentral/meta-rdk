@@ -5,7 +5,7 @@ SECTION = "console/utils"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
-SRCREV = "69e025fb7dd77ca0a91150cf446835266d250b3f"
+SRCREV = "7c80a6900da424424dfaf9d31fea49470c24e1b3"
 SRC_URI = "${CMF_GITHUB_ROOT}/start-parodus;${CMF_GITHUB_SRC_URI_SUFFIX};name=start-parodus"
 
 PV = "2.5.0"
@@ -16,7 +16,7 @@ S = "${WORKDIR}/git"
 DEPENDS = "cjson rfc"
 RDEPENDS:${PN} = "cjson rfc parodus"
 
-CFLAGS:append = " -I${STAGING_INCDIR}/cjson  -DRDKCLISSA"
+CFLAGS:append = " -I${STAGING_INCDIR}/cjson"
 DEPENDS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
 CFLAGS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec',  ' `pkg-config --cflags libsafec`', '-fPIC', d)}"
 CFLAGS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', '', ' -DSAFEC_DUMMY_API', d)}"
@@ -51,7 +51,7 @@ do_install:append() {
     install -m 0644 ${S}/source/parodusStart/rdkv/conf/webpa_cfg.json ${D}${sysconfdir}  
 }
 
-SYSTEMD_SERVICE:${PN} += "parodus.service" 
+SYSTEMD_SERVICE:${PN} = "parodus.service" 
 SYSTEMD_SERVICE:${PN} += "parodus_bsp.path"
 FILES:${PN} += "${systemd_unitdir}/system/parodus.service" 
 FILES:${PN} += "${systemd_unitdir}/system/parodus_bsp.path"
