@@ -5,7 +5,7 @@ SECTION = "console/utils"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
-SRCREV = "69e025fb7dd77ca0a91150cf446835266d250b3f"
+SRCREV = "2a9c1f3c00d71aa54db36281b480a9ccfce6c881"
 SRC_URI = "${CMF_GITHUB_ROOT}/start-parodus;${CMF_GITHUB_SRC_URI_SUFFIX};name=start-parodus"
 
 PV = "2.5.0"
@@ -16,7 +16,7 @@ S = "${WORKDIR}/git"
 DEPENDS = "cjson rfc"
 RDEPENDS:${PN} = "cjson rfc parodus"
 
-CFLAGS:append = " -I${STAGING_INCDIR}/cjson  -DRDKCLISSA"
+CFLAGS:append = " -I${STAGING_INCDIR}/cjson"
 DEPENDS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
 CFLAGS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec',  ' `pkg-config --cflags libsafec`', '-fPIC', d)}"
 CFLAGS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', '', ' -DSAFEC_DUMMY_API', d)}"
