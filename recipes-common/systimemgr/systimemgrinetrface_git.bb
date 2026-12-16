@@ -16,7 +16,7 @@ PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
 SRCREV_FORMAT = "systemtimemgrifc"
 
-PV = "1.7.0"
+PV = "1.8.0"
 PR = "r0"
 
 inherit autotools pkgconfig 
