@@ -1,5 +1,5 @@
-SRC_URI = "gitsm://github.com/rdkcentral/Dobby;protocol=https;branch=release/v3.24"
+SRC_URI = "gitsm://github.com/rdkcentral/Dobby;protocol=https;branch=release/v3.25"
 
-PV = "3.24.0"
+PV = "3.25.0"
 PR = "r0"
-SRCREV = "63fa97fe6327002d4abbc51f2951fccc2503190e"
+SRCREV = "37fd3c04bdc6553cdabccdd45b1624b162798d20"
