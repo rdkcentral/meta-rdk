@@ -10,7 +10,7 @@ S = "${WORKDIR}/git"
 DEPENDS += "rdk-logger"
 SRCREV = "402da63c73a6660fff5e2b2f04d7566fd3a3dd60"
 SRC_URI = "${CMF_GITHUB_ROOT}/libSyscallWrapper;${CMF_GITHUB_SRC_URI_SUFFIX};name=libsyswrapper"
-#EXTRA_OECONF += "--enable-testapp"
+EXTRA_OECONF += "--enable-testapp"
 CFLAGS:append = " -Wall -Werror"
 CXXFLAGS:append = " -Wall -Werror"
 
