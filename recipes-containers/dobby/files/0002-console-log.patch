@@ -15,7 +15,7 @@ index 5a315fd..a830cf1 100644
  };
 \ No newline at end of file
 diff --git a/rdkPlugins/Logging/source/FileSink.cpp b/rdkPlugins/Logging/source/FileSink.cpp
-index 550ddf0..0f23377 100644
+index 550ddf0..6e63bd3 100644
 --- a/rdkPlugins/Logging/source/FileSink.cpp
 +++ b/rdkPlugins/Logging/source/FileSink.cpp
 @@ -142,11 +142,7 @@ void FileSink::DumpLog(const int bufferFd)
@@ -31,7 +31,7 @@ index 550ddf0..0f23377 100644
          }
          else
          {
-@@ -207,11 +207,7 @@ void FileSink::process(const std::shared_ptr<AICommon::IPollLoop> &pollLoop, epoll_event event)
+@@ -207,11 +203,7 @@ void FileSink::process(const std::shared_ptr<AICommon::IPollLoop> &pollLoop, epo
              offset += ret;
              if (offset <= mFileSizeLimit)
              {
@@ -44,15 +44,13 @@ index 550ddf0..0f23377 100644
              }
              else
              {
-@@ -243,6 +243,61 @@ void FileSink::process(const std::shared_ptr<AICommon::IPollLoop> &pollLoop, epoll_event event)
+@@ -243,6 +235,61 @@ void FileSink::process(const std::shared_ptr<AICommon::IPollLoop> &pollLoop, epo
      return;
  }
  
 +bool FileSink::allowedLine(const std::string &line) const
 +{
 +#if (AI_BUILD_TYPE == AI_DEBUG)
-+    return true;
-+#else
 +    if (line.find("<stdout>") != std::string::npos)
 +    {
 +        return false;
@@ -60,6 +58,8 @@ index 550ddf0..0f23377 100644
 +
 +    return line.find("<stderr>") != std::string::npos ||
 +           line.find("<console.log>") != std::string::npos;
++#else
++    return false;
 +#endif
 +}
 +
