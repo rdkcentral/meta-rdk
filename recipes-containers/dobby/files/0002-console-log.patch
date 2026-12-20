@@ -1,0 +1,109 @@
+diff --git a/rdkPlugins/Logging/source/FileSink.h b/rdkPlugins/Logging/source/FileSink.h
+index 5a315fd..a830cf1 100644
+--- a/rdkPlugins/Logging/source/FileSink.h
++++ b/rdkPlugins/Logging/source/FileSink.h
+@@ -47,6 +47,10 @@ private:
+ 
+     bool mLimitHit;
+     char mBuf[PTY_BUFFER_SIZE];
++    std::string mPartialLine;
++
++    bool allowedLine(const std::string &line) const;
++    void writeFiltered(const char *data, size_t length);
+ 
+     std::mutex mLock;
+ };
+\ No newline at end of file
+diff --git a/rdkPlugins/Logging/source/FileSink.cpp b/rdkPlugins/Logging/source/FileSink.cpp
+index 550ddf0..0f23377 100644
+--- a/rdkPlugins/Logging/source/FileSink.cpp
++++ b/rdkPlugins/Logging/source/FileSink.cpp
+@@ -142,11 +142,7 @@ void FileSink::DumpLog(const int bufferFd)
+ 
+         if (offset <= mFileSizeLimit)
+         {
+-            // Write to the output file
+-            if (write(mOutputFileFd, mBuf, ret) < 0)
+-            {
+-                AI_LOG_SYS_ERROR(errno, "Write failed");
+-            }
++            writeFiltered(mBuf, ret);
+         }
+         else
+         {
+@@ -207,11 +207,7 @@ void FileSink::process(const std::shared_ptr<AICommon::IPollLoop> &pollLoop, epoll_event event)
+             offset += ret;
+             if (offset <= mFileSizeLimit)
+             {
+-                // Write to the output file
+-                if (write(mOutputFileFd, mBuf, ret) < 0)
+-                {
+-                    AI_LOG_SYS_ERROR(errno, "Write to %s failed", mOutputFilePath.c_str());
+-                }
++                writeFiltered(mBuf, ret);
+             }
+             else
+             {
+@@ -243,6 +243,61 @@ void FileSink::process(const std::shared_ptr<AICommon::IPollLoop> &pollLoop, epoll_event event)
+     return;
+ }
+ 
++bool FileSink::allowedLine(const std::string &line) const
++{
++#if (AI_BUILD_TYPE == AI_DEBUG)
++    return true;
++#else
++    if (line.find("<stdout>") != std::string::npos)
++    {
++        return false;
++    }
++
++    return line.find("<stderr>") != std::string::npos ||
++           line.find("<console.log>") != std::string::npos;
++#endif
++}
++
++void FileSink::writeFiltered(const char *data, size_t length)
++{
++    mPartialLine.append(data, length);
++
++    size_t start = 0;
++    size_t newline;
++
++    while ((newline = mPartialLine.find('\n', start)) != std::string::npos)
++    {
++        std::string line = mPartialLine.substr(start, newline - start + 1);
++
++        if (allowedLine(line))
++        {
++            if (write(mOutputFileFd, line.data(), line.size()) < 0)
++            {
++                AI_LOG_SYS_ERROR(errno, "Write to %s failed", mOutputFilePath.c_str());
++            }
++        }
++
++        start = newline + 1;
++    }
++
++    if (start != 0)
++    {
++        mPartialLine.erase(0, start);
++    }
++
++    if (mPartialLine.size() > PTY_BUFFER_SIZE * 4)
++    {
++        if (allowedLine(mPartialLine))
++        {
++            if (write(mOutputFileFd, mPartialLine.data(), mPartialLine.size()) < 0)
++            {
++                AI_LOG_SYS_ERROR(errno, "Write to %s failed", mOutputFilePath.c_str());
++            }
++        }
++        mPartialLine.clear();
++    }
++}
++
+ /**
+  * @brief Opens the log file at a given path. Will create a new file
+  * when called, and subsequent writes will append to the file
+
