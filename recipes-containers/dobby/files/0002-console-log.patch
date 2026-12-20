@@ -1,8 +1,8 @@
 diff --git a/rdkPlugins/Logging/source/FileSink.h b/rdkPlugins/Logging/source/FileSink.h
-index 5a315fd..a830cf1 100644
+index 5a315fd..293d682 100644
 --- a/rdkPlugins/Logging/source/FileSink.h
 +++ b/rdkPlugins/Logging/source/FileSink.h
-@@ -47,6 +47,10 @@ private:
+@@ -47,6 +47,11 @@ private:
  
      bool mLimitHit;
      char mBuf[PTY_BUFFER_SIZE];
@@ -10,15 +10,40 @@ index 5a315fd..a830cf1 100644
 +
 +    bool allowedLine(const std::string &line) const;
 +    void writeFiltered(const char *data, size_t length);
++    void flushPartialLine();
  
      std::mutex mLock;
  };
 \ No newline at end of file
 diff --git a/rdkPlugins/Logging/source/FileSink.cpp b/rdkPlugins/Logging/source/FileSink.cpp
-index 550ddf0..6e63bd3 100644
+index 550ddf0..54b7215 100644
 --- a/rdkPlugins/Logging/source/FileSink.cpp
 +++ b/rdkPlugins/Logging/source/FileSink.cpp
-@@ -142,11 +142,7 @@ void FileSink::DumpLog(const int bufferFd)
+@@ -47,6 +47,14 @@ FileSink::FileSink(const std::string &containerId, std::shared_ptr<rt_dobby_sche
+ {
+     AI_LOG_FN_ENTRY();
+ 
++#if (AI_BUILD_TYPE == AI_DEBUG)
++    AI_LOG_MILESTONE("[AppLogFilter] initialized container=%s build=DEBUG",
++                     mContainerId.c_str());
++#else
++    AI_LOG_MILESTONE("[AppLogFilter] initialized container=%s build=RELEASE",
++                     mContainerId.c_str());
++#endif
++
+     // If we can't open dev/null something weird is going on
+     mDevNullFd = open("/dev/null", O_CLOEXEC | O_WRONLY);
+     if (mDevNullFd < 0)
+@@ -138,15 +146,16 @@ void FileSink::DumpLog(const int bufferFd)
+             break;
+         }
+ 
++#if (AI_BUILD_TYPE == AI_DEBUG)
++        AI_LOG_MILESTONE("[AppLogFilter] DumpLog container=%s bytes=%zd",
++                    mContainerId.c_str(), ret);
++#endif
++
+         offset += ret;
  
          if (offset <= mFileSizeLimit)
          {
@@ -31,7 +56,30 @@ index 550ddf0..6e63bd3 100644
          }
          else
          {
-@@ -207,11 +203,7 @@ void FileSink::process(const std::shared_ptr<AICommon::IPollLoop> &pollLoop, epo
+@@ -161,6 +170,8 @@ void FileSink::DumpLog(const int bufferFd)
+         }
+     }
+ 
++    flushPartialLine();
++
+ #if (AI_BUILD_TYPE == AI_DEBUG)
+     // Separate sections of log file for reabability
+     // (useful if we're writing lots of buffer dumps)
+@@ -191,6 +202,13 @@ void FileSink::process(const std::shared_ptr<AICommon::IPollLoop> &pollLoop, epo
+         while (true)
+         {
+             ret = TEMP_FAILURE_RETRY(read(event.data.fd, mBuf, sizeof(mBuf)));
++#if (AI_BUILD_TYPE == AI_DEBUG)
++            if (ret > 0)
++            {
++                AI_LOG_MILESTONE("[AppLogFilter] process container=%s bytes=%zd",
++                            mContainerId.c_str(), ret);
++            }
++#endif
+             if (ret <= 0)
+             {
+                 // We've reached the end of the data we can read so we're done here
+@@ -207,11 +225,7 @@ void FileSink::process(const std::shared_ptr<AICommon::IPollLoop> &pollLoop, epo
              offset += ret;
              if (offset <= mFileSizeLimit)
              {
@@ -44,21 +92,43 @@ index 550ddf0..6e63bd3 100644
              }
              else
              {
-@@ -243,6 +235,61 @@ void FileSink::process(const std::shared_ptr<AICommon::IPollLoop> &pollLoop, epo
+@@ -230,6 +244,7 @@ void FileSink::process(const std::shared_ptr<AICommon::IPollLoop> &pollLoop, epo
+     }
+     else if (event.events & EPOLLHUP)
+     {
++        flushPartialLine();
+         pollLoop->delSource(shared_from_this(), event.data.fd);
+ 
+         // Clean up - close the ptty fd
+@@ -243,6 +258,93 @@ void FileSink::process(const std::shared_ptr<AICommon::IPollLoop> &pollLoop, epo
      return;
  }
  
 +bool FileSink::allowedLine(const std::string &line) const
 +{
 +#if (AI_BUILD_TYPE == AI_DEBUG)
-+    if (line.find("<stdout>") != std::string::npos)
++    const bool hasStdout = line.find("<stdout>") != std::string::npos;
++    const bool hasStderr = line.find("<stderr>") != std::string::npos;
++    const bool hasConsoleLog = line.find("<console.log>") != std::string::npos;
++    const bool allowed = !hasStdout && (hasStderr || hasConsoleLog);
++
++    std::string preview = line;
++    if (preview.size() > 256)
 +    {
-+        return false;
++        preview.resize(256);
 +    }
 +
-+    return line.find("<stderr>") != std::string::npos ||
-+           line.find("<console.log>") != std::string::npos;
++    AI_LOG_MILESTONE("[AppLogFilter] container=%s build=DEBUG stdout=%d stderr=%d console=%d allowed=%d line=%.*s",
++                mContainerId.c_str(),
++                hasStdout ? 1 : 0,
++                hasStderr ? 1 : 0,
++                hasConsoleLog ? 1 : 0,
++                allowed ? 1 : 0,
++                (int)preview.size(), preview.c_str());
++
++    return allowed;
 +#else
++    AI_LOG_MILESTONE("[AppLogFilter] container=%s build=RELEASE allowed=0", mContainerId.c_str());
 +    return false;
 +#endif
 +}
@@ -101,6 +171,24 @@ index 550ddf0..6e63bd3 100644
 +        }
 +        mPartialLine.clear();
 +    }
++}
++
++void FileSink::flushPartialLine()
++{
++    if (mPartialLine.empty())
++    {
++        return;
++    }
++
++    if (allowedLine(mPartialLine))
++    {
++        if (write(mOutputFileFd, mPartialLine.data(), mPartialLine.size()) < 0)
++        {
++            AI_LOG_SYS_ERROR(errno, "Write to %s failed", mOutputFilePath.c_str());
++        }
++    }
++
++    mPartialLine.clear();
 +}
 +
  /**
