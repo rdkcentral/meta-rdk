@@ -12,7 +12,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=31507c3c771f85b4cb615b359765f58d"
 # This tells bitbake where to find the files we're providing on the local filesystem
 FILESEXTRAPATHS:prepend := "${THISDIR}:"
 
-SRCREV = "bc91b49447ed8fbd70b9254885ebb5d13247bae3"
+SRCREV = "0f542afa6e8c8042218cebe9513c7176b7639d6b"
 SRC_URI = "${CMF_GITHUB_ROOT}/dcm-agent;${CMF_GITHUB_SRC_URI_SUFFIX}"
 PV = "2.2.6"
 PR = "r0"
@@ -37,7 +37,7 @@ ASNEEDED = ""
 CFLAGS:append = " -std=c11 -fPIC -D_GNU_SOURCE -Wall -Werror"
 
 # added for certselector
-EXTRA_OECONF:append = " --enable-t2api=yes --enable-iarmevent"
+EXTRA_OECONF:append = " --enable-t2api=yes --enable-iarmevent --enable-rdke"
 LDFLAGS:append = "${@bb.utils.contains('DISTRO_FEATURES', 'enable_maintenance_manager', '-lIARMBus', '', d)}"
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'enable_maintenance_manager', 'iarmmgrs iarmbus', '', d)}"
 
@@ -59,7 +59,7 @@ PACKAGECONFIG:append = " breakpad"
 PACKAGECONFIG[breakpad] = "--enable-breakpad,,breakpad,"
 
 LDFLAGS += "-lbreakpadwrapper"
-CXXFLAGS += "-DINCLUDE_BREAKPAD"
+CXXFLAGS += "-DINCLUDE_BREAKPAD -DRDKE"
 
 
 # Add any extra packaging if needed
