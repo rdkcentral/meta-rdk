@@ -59,7 +59,7 @@ PACKAGECONFIG:append = " breakpad"
 PACKAGECONFIG[breakpad] = "--enable-breakpad,,breakpad,"
 
 LDFLAGS += "-lbreakpadwrapper"
-CXXFLAGS += "-DINCLUDE_BREAKPAD"
+CXXFLAGS += "-DINCLUDE_BREAKPAD -DRDKE"
 
 
 # Add any extra packaging if needed
