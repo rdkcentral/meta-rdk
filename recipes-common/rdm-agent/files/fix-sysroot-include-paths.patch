@@ -1,0 +1,26 @@
+Subject: [PATCH] rdm-agent: use BitBake sysroot include paths
+
+Upstream-Status: Inappropriate [OE build configuration]
+
+---
+ Makefile.am | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/Makefile.am b/Makefile.am
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -50,14 +50,6 @@ else
+               -lcjson -lrbus -lssl -lcrypto -lcurl -lparsejson -ldwnlutil -lfwutils -lrfcapi
+ endif
+ 
+-rdm_CFLAGS +=  -I${PKG_CONFIG_SYSROOT_DIR}$(includedir)/dbus-1.0 \
+-               -I${PKG_CONFIG_SYSROOT_DIR}$(libdir)/dbus-1.0/include \
+-               -I${top_srcdir}/include \
+-               -I${PKG_CONFIG_SYSROOT_DIR}$(includedir)/rbus \
+-               -I${PKG_CONFIG_SYSROOT_DIR}$(includedir)/rdk/iarmbus \
+-               -I${PKG_CONFIG_SYSROOT_DIR}$(includedir)/rdk/iarmmgrs/sysmgr \
+-               -I${PKG_CONFIG_SYSROOT_DIR}$(includedir)/rdk/iarmmgrs/rdmmgr \
+-               -I${PKG_CONFIG_SYSROOT_DIR}$(includedir)/rdk/iarmmgrs-hal
+ 
+ if USE_CPC
+ if IS_RDKB

@@ -1,0 +1,36 @@
+From 02767f654e0ed4de949edb52596a5ced388188b0 Mon Sep 17 00:00:00 2001
+From: Filipe Norte <filipe.norte@sky.uk>
+Date: Mon, 20 Feb 2023 17:01:31 +0000
+Subject: [PATCH 4/7] Enable mixed content
+Upstream-Status: Inappropriate [OEM/platform specific]
+
+%% original patch: 0005-Enable-mixed-content.patch
+---
+ WebKitBrowser/WebKitImplementation.cpp | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/WebKitBrowser/WebKitImplementation.cpp b/WebKitBrowser/WebKitImplementation.cpp
+index 2b1cb876c..b29a0f93c 100644
+--- a/WebKitBrowser/WebKitImplementation.cpp
++++ b/WebKitBrowser/WebKitImplementation.cpp
+@@ -2560,13 +2560,13 @@ namespace Plugin {
+ #if WEBKIT_CHECK_VERSION(2, 38, 0)
+             g_object_set(G_OBJECT(preferences),
+                      "disable-web-security", !enableWebSecurity,
+-                     "allow-running-of-insecure-content", !enableWebSecurity,
+-                     "allow-display-of-insecure-content", !enableWebSecurity, nullptr);
++                     "allow-running-of-insecure-content", true,
++                     "allow-display-of-insecure-content", true, nullptr);
+ #else
+             g_object_set(G_OBJECT(preferences),
+                      "enable-websecurity", enableWebSecurity,
+-                     "allow-running-of-insecure-content", !enableWebSecurity,
+-                     "allow-display-of-insecure-content", !enableWebSecurity, nullptr);
++                     "allow-running-of-insecure-content", true,
++                     "allow-display-of-insecure-content", true, nullptr);
+ #endif
+             // Service Worker support
+             g_object_set(G_OBJECT(preferences),
+-- 
+2.48.1
+

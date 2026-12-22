@@ -1,0 +1,38 @@
+diff --git a/src/rdm-cpc/rdm/rdm_downloadutils.h b/src/rdm-cpc/rdm/rdm_downloadutils.h
+--- a/src/rdm-cpc/rdm/rdm_downloadutils.h
++++ b/src/rdm-cpc/rdm/rdm_downloadutils.h
+@@ -47,6 +47,7 @@
+ #define DOWNLOAD_APP_DIRECT_RETRY_DELAY 30
+ #define DOWNLOAD_RETRY_COUNT 12
+ 
++#ifndef RDM_MTLS_CERT_DECLARED
+ #ifdef LIBRDKCERTSELECTOR
+ #include "rdkcertselector.h"
+ // Below macro is invoked if the MTLS certificates retrieved by getMtlscert have failed
+@@ -59,6 +60,7 @@
+ 
+ MtlsAuthStatus rdmDwnlGetCert(MtlsAuth_t *sec, rdkcertselector_h* pthisCertSel);
+ #endif
++#endif /* !RDM_MTLS_CERT_DECLARED */
+ 
+ INT32  rdmDwnlUpdateURL(CHAR *pUrl);
+ INT32  rdmDwnlApplication(CHAR *pUrl, CHAR *pDwnlPath, CHAR *pPkgName, CHAR *pOut);
+diff --git a/src/rdm-cpc/rdm/rdm_downloadutils.c b/src/rdm-cpc/rdm/rdm_downloadutils.c
+--- a/src/rdm-cpc/rdm/rdm_downloadutils.c
++++ b/src/rdm-cpc/rdm/rdm_downloadutils.c
+@@ -226,6 +226,7 @@
+     return (fileCheck(STATE_RED_SPRT_FILE) && fileCheck(STATEREDFLAG));
+ }
+ 
++#ifndef RDM_MTLS_CERT_DECLARED
+ #ifdef LIBRDKCERTSELECTOR
+ #define FILESCHEME "file://"
+ 
+@@ -279,6 +280,7 @@
+     return MTLS_CERT_FETCH_SUCCESS; // Return success
+ }
+ #endif
++#endif /* !RDM_MTLS_CERT_DECLARED */
+ 
+ INT32 rdmDwnlIsOCSPEnable(void)
+ {

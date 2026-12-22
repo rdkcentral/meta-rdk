@@ -1,0 +1,42 @@
+From 4700a5f62c11207c4173326e6920abea2410c4b1 Mon Sep 17 00:00:00 2001
+From: Ievgen Mutavchi <Ievgen_Mutavchi@comcast.com>
+Date: Wed, 7 Apr 2021 14:08:12 -0400
+Subject: [PATCH 3/7] Reduce BrowserConsoleLog
+Upstream-Status: Inappropriate [OEM/platform specific]
+
+---
+ WebKitBrowser/Extension/main.cpp       | 4 ++++
+ WebKitBrowser/WebKitImplementation.cpp | 2 +-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/WebKitBrowser/Extension/main.cpp b/WebKitBrowser/Extension/main.cpp
+index ca13c9b46..24acca0fc 100644
+--- a/WebKitBrowser/Extension/main.cpp
++++ b/WebKitBrowser/Extension/main.cpp
+@@ -212,6 +212,10 @@ private:
+         string messageString = Core::ToString(webkit_console_message_get_text(message));
+         uint64_t line = static_cast<uint64_t>(webkit_console_message_get_line(message));
+ 
++#if 1
++        fprintf(stderr, "[%s]:%" PRIu64 " %s\n", host->_consoleLogPrefix.c_str(), line, messageString.c_str());
++        return;
++#endif
+         TRACE_GLOBAL(BrowserConsoleLog, (host->_consoleLogPrefix, messageString, line, 0));
+     }
+     static gboolean userMessageReceivedCallback(WebKitWebPage* page, WebKitUserMessage* message)
+diff --git a/WebKitBrowser/WebKitImplementation.cpp b/WebKitBrowser/WebKitImplementation.cpp
+index 564dc26b5..2b1cb876c 100644
+--- a/WebKitBrowser/WebKitImplementation.cpp
++++ b/WebKitBrowser/WebKitImplementation.cpp
+@@ -326,7 +326,7 @@ namespace Plugin {
+                 , TCPKeepAlive(false)
+                 , ClientCert()
+                 , ClientCertKey()
+-                , LogToSystemConsoleEnabled(false)
++                , LogToSystemConsoleEnabled(true)
+                 , WatchDogCheckTimeoutInSeconds(0)
+                 , WatchDogHangThresholdInSeconds(0)
+                 , LoadBlankPageOnSuspendEnabled(false)
+-- 
+2.48.1
+

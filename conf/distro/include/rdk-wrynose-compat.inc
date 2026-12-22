@@ -1,0 +1,5 @@
+DISTRO_FEATURES_OPTED_OUT = "pulseaudio gobject-introspection-data sysvinit ldconfig"
+BB_LEGACY_OVERRIDE_SYNTAX = "1"
+DEBUG_FLAGS ?= "${DEBUG_LEVELFLAG} -feliminate-unused-debug-types ${DEBUG_PREFIX_MAP}"
+RDK_UNPACKDIR = "${UNPACKDIR}"
+RDK_GITDIR = "${UNPACKDIR}/${BP}"
