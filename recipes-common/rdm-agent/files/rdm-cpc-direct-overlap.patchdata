@@ -1,0 +1,20 @@
+diff --git a/src/rdm-cpc/rdm/rdm_downloadutils.c b/src/rdm-cpc/rdm/rdm_downloadutils.c
+--- a/src/rdm-cpc/rdm/rdm_downloadutils.c
++++ b/src/rdm-cpc/rdm/rdm_downloadutils.c
+@@ -288,6 +288,7 @@
+     return 0;
+ }
+ 
++#ifndef RDM_UTILS_HAS_RDM_DWNL_DIRECT
+ INT32 rdmDwnlDirect(CHAR *pUrl, CHAR *pDwnlPath, CHAR *pPkgName, CHAR *pOut)
+ {
+     VOID *curl = NULL;
+@@ -399,6 +400,8 @@
+ 
+     return status;
+ }
++
++#endif /* !RDM_UTILS_HAS_RDM_DWNL_DIRECT */
+ 
+ #ifdef RDM_ENABLE_CODEBIG
+ INT32 rdmDwnlGetCodebigUrl(char *pUrl)

@@ -1,0 +1,25 @@
+Subject: [PATCH] rdm-agent: provide compatibility without rdmMgr.h
+
+Upstream-Status: Inappropriate [production build has no rdmMgr.h provider]
+
+---
+ src/rdm-cpc/rdm/rdm_downloadutils.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/src/rdm-cpc/rdm/rdm_downloadutils.c b/src/rdm-cpc/rdm/rdm_downloadutils.c
+--- a/src/rdm-cpc/rdm/rdm_downloadutils.c
++++ b/src/rdm-cpc/rdm/rdm_downloadutils.c
+@@ -31,7 +31,12 @@
+ #include "codebigUtils.h"
+ #endif
+ #ifdef IARMBUS_SUPPORT
+-#include "rdmMgr.h"
++#define RDM_PKG_INVALID_INPUT 11
++#ifdef LIBRDKCONFIG_BUILD
++static int rdmDecryptKey(char *out_key)
++{
++    return 0;
++#endif
+ #else
+ #define RDM_PKG_INVALID_INPUT 11
+ #endif

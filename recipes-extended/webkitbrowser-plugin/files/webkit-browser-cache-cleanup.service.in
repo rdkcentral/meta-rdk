@@ -1,0 +1,13 @@
+[Unit]
+Description=webkit browser cache cleanup
+
+After=@WEBKIT_CACHE_CLEAN_SERVICE_ORDER_AFTER@
+Before=wpeframework.service
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+ExecStart=-/bin/sh -c '/lib/rdk/clearWebkitBrowserCache.sh'
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+From: OE6 migration
+Subject: [PATCH] Fix multi-component pthread callback signature
+
+Upstream-Status: Inappropriate [platform source compatibility]
+
+The multi-component worker is passed to pthread_create, so its signature must
+accept the void pointer argument required by the pthread start routine.
+
+--- a/source/webconfig_framework_multi_comp.c
++++ b/source/webconfig_framework_multi_comp.c
+@@ -1830,2 +1830,3 @@
+-void* messageQueueProcessingMultiComp()
++void* messageQueueProcessingMultiComp(void *arg)
+ {
++    (void)arg;

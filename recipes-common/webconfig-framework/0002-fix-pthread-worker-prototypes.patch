@@ -1,0 +1,47 @@
+From: OE6 migration
+Subject: [PATCH] Match worker prototypes to pthread start routine
+
+Upstream-Status: Inappropriate [platform source compatibility]
+
+pthread worker functions must accept a void pointer argument. Keep all worker
+declarations and definitions aligned with the pthread start routine signature.
+
+--- a/include/webconfig_framework.h
++++ b/include/webconfig_framework.h
+@@ -412 +412 @@
+-void* display_subDocs();
++void* display_subDocs(void *);
+@@ -472 +472 @@
+-void* messageQueueProcessing();
++void* messageQueueProcessing(void *);
+@@ -523 +523 @@
+-void* messageQueueProcessingMultiComp();
++void* messageQueueProcessingMultiComp(void *);
+@@ -527 +527 @@
+-void* messageQueueProcessingMultiCompSlave();
++void* messageQueueProcessingMultiCompSlave(void *);
+--- a/source/webconfig_framework.c
++++ b/source/webconfig_framework.c
+@@ -58 +58 @@
+-extern void* messageQueueProcessingMultiComp();
++extern void* messageQueueProcessingMultiComp(void *);
+@@ -59 +59 @@
+-extern void* messageQueueProcessingMultiCompSlave();
++extern void* messageQueueProcessingMultiCompSlave(void *);
+@@ -85,2 +85,3 @@
+-void* display_subDocs()
++void* display_subDocs(void *arg)
+ {
++    (void)arg;
+@@ -887,2 +888,3 @@
+-void* messageQueueProcessing()
++void* messageQueueProcessing(void *arg)
+ {
++    (void)arg;
+--- a/source/webconfig_framework_multi_comp.c
++++ b/source/webconfig_framework_multi_comp.c
+@@ -1484,2 +1484,3 @@
+-void* messageQueueProcessingMultiCompSlave()
++void* messageQueueProcessingMultiCompSlave(void *arg)
+ {
++    (void)arg;
