@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=ed63516ecab9f06e324238dd2b259549"
 
 SRC_URI = "git://github.com/rdkcentral/rbus.git;branch=topic/rtconnect_test"
 
-SRCREV = "014d906b43b9b3561dffbedb8921b34fc43bff65"
+SRCREV = "a525ff41d931a00d7f570ef467eac110a379fd99"
 SRCREV_FORMAT = "base"
 
 #PV = "2.14.0"
