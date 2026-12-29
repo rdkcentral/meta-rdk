@@ -8,7 +8,7 @@ SRCREV = "671823319b9b96f8ddcd85ba352c30331612390d"
 PV = "1.3.9"
 S = "${RDK_GITDIR}"
 inherit autotools pkgconfig coverity systemd syslog-ng-config-gen breakpad-logmapper
-DEPENDS = "cjson rdk-logger trower-base64 msgpack-c webconfig-framework rbus libsyswrapper"
+DEPENDS = "cjson rdk-logger trower-base64 msgpack-c webconfig-framework rbus libsyswrapper opentelemetry-cpp"
 RDEPENDS_${PN}_append = " bash"
 RDEPENDS_${PN}_remove_morty = "bash"
 INCLUDE_DIRS = " \
